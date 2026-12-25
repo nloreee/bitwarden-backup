@@ -60,7 +60,7 @@ jobs:
         with:
           context: ${{ matrix.context }}
           platforms: ${{ matrix.platform }}
-          outputs: type=image,"name=ghcr.io/imlollotv/${{ matrix.image }}",push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,"name=ghcr.io/nloreee/${{ matrix.image }}",push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.platform-id }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.platform-id }}
 
@@ -116,7 +116,7 @@ jobs:
           else
             TAG=$(printf '%s' "$REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^-+//; s/-+$//')
           fi
-          echo "Publishing ghcr.io/imlollotv/${IMAGE_NAME}:${TAG}"
+          echo "Publishing ghcr.io/nloreee/${IMAGE_NAME}:${TAG}"
           cd ${{ runner.temp }}/digests
-          docker buildx imagetools create -t "ghcr.io/imlollotv/${IMAGE_NAME}:${TAG}" \
-            $(printf "ghcr.io/imlollotv/${IMAGE_NAME}@sha256:%s " *)
+          docker buildx imagetools create -t "ghcr.io/nloreee/${IMAGE_NAME}:${TAG}" \
+            $(printf "ghcr.io/nloreee/${IMAGE_NAME}@sha256:%s " *)
