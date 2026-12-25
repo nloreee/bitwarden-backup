@@ -46,7 +46,7 @@ jobs:
         with:
           context: .
           platforms: ${{ matrix.platform }}
-          outputs: type=image,"name=ghcr.io/imlollotv/bitwarden-backup",push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,"name=ghcr.io/nloreee/bitwarden-backup",push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ matrix.platform-id }}
           cache-to: type=gha,mode=max,scope=${{ matrix.platform-id }}
 
@@ -89,5 +89,5 @@ jobs:
       - name: Create manifest list and push
         run: |
           cd ${{ runner.temp }}/digests
-          docker buildx imagetools create -t ghcr.io/imlollotv/bitwarden-backup:latest \
-            $(printf 'ghcr.io/imlollotv/bitwarden-backup@sha256:%s ' *)
+          docker buildx imagetools create -t ghcr.io/nloreee/bitwarden-backup:latest \
+            $(printf 'ghcr.io/nloreee/bitwarden-backup@sha256:%s ' *)

@@ -1,6 +1,6 @@
 ﻿services:
   bitwarden-backup:
-    image: ghcr.io/imlollotv/bitwarden-backup:latest
+    image: ghcr.io/nloreee/bitwarden-backup:latest
     container_name: bitwarden-backup
     restart: no
     environment:
